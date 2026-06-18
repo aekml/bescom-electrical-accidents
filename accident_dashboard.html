@@ -12,6 +12,10 @@ body{background:#f4f6f8;color:#1a1a1a;font-family:'Segoe UI',Arial,sans-serif;fo
 .topbar-icon{width:36px;height:36px;background:#2471a3;color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
 .topbar-title{font-size:16px;font-weight:700;color:#111}
 .topbar-sub{font-size:12px;color:#999;margin-top:2px}
+.topbar-period{margin-left:auto;text-align:right;flex-shrink:0}
+.topbar-period-label{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.topbar-period-range{font-size:14px;color:#2471a3;font-weight:700;margin-top:2px}
+.topbar-period-gen{font-size:11px;color:#bbb;margin-top:2px}
 .wrap{padding:20px 24px;max-width:1280px;margin:0 auto}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:20px}
 .card{background:#fff;border:1px solid #dde1e7;border-radius:10px;padding:14px 16px}
@@ -24,7 +28,7 @@ body{background:#f4f6f8;color:#1a1a1a;font-family:'Segoe UI',Arial,sans-serif;fo
 .card-sub{font-size:11px;color:#aaa;margin-top:2px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
-@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.topbar-period{margin-left:0;text-align:left}}
 .panel{background:#fff;border:1px solid #dde1e7;border-radius:10px;padding:16px 18px}
 .panel-title{font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #f0f0f0}
 .chart-wrap{height:210px;position:relative}
@@ -49,6 +53,11 @@ tr:hover td{background:#fafbfc}
       Electrical &amp; Mechanical accidents only &nbsp;·&nbsp;
       Equipment faults / network outages excluded
     </div>
+  </div>
+  <div class="topbar-period">
+    <div class="topbar-period-label">Incident period</div>
+    <div class="topbar-period-range">04 Sep 2023 – 15 Jun 2026</div>
+    <div class="topbar-period-gen">Generated 18 Jun 2026, 09:04 AM</div>
   </div>
 </div>
 
@@ -422,7 +431,7 @@ tr:hover td{background:#fafbfc}
             <th>Severity</th>
             <th>Type</th>
             <th>Victim</th>
-            <th>Message snippet</th>
+            <th>Full message</th>
           </tr>
         </thead>
         <tbody>
@@ -432,7 +441,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fire/Explosion</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  It is regretted to inform that, A Non-Electrical- Departmental -Non-fatal accident occurred around 2:15 PM on 15/0…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir,  It is regretted to inform that, A Non-Electrical- Departmental -Non-fatal accident occurred around 2:15 PM on 15/06/2026 in   Kothanur Section, of E13 Subdivision, Shivajinagara division.  Details are as follows:  1)Name of the victim: Gangahara aged about 48 years Mech GR-2  2)Departmental/Non Departmental : Departmental Non-Electrical  3)Age : 47years  4)Date of accident: 15/06/2026  5)Time of accident: Around 2:15 PM  6) Address: Jocky show room  RMU, Hennur Bagalur main road.  7)Voltage level: 11KVvolts  8)Feeder: F14 feeder  9)Muss : 66/11KV bharathiya city Muss  10)Brief report: - On 15-06-2026 Monday as per the message , while carrying Hi-Pot test for finding cable fault on F14 feeder  testing conducted from BYG RMU found 3 cores faulty 2 cores fault found near RMU one core fault not found after 2 hours of testing cable prepared tested from another end victim named Gangadhar working in cable testing unit while test -charging cable from another end from too short earth rod arching fire has been extended to his face and the victim immediately shifted to  Avitha hospital he reported out of danger &amp; healthy having minor issues   The detailed report will be submitted later.  This is for your kind information &amp; further needful sir.  AEE, E13 Subdivision</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">15/06/26</td>
@@ -440,7 +451,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir,It is regretted to inform that an Animal fatal accident has occured to cow. In Bethamangal section, Bethamangal subdivision Ow…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir,It is regretted to inform that an Animal fatal accident has occured to cow. In Bethamangal section, Bethamangal subdivision Owner name:venkataramappa Cow Age: 4 years Cow: female. Cow breed: jersey Place of accident :venkatapura kere Feeder :F3 batrkuppa Muss:Doddakari Time:10:30 am Date:15.06.2026 A fatal animal non departmental electrical accident has occurred at venkatapura village near lake, bethamangala section of Bethamangala sub division. The accident has occurred while the  LT conductor snap and fallen on cow.details fallows.. Regards EE KGF DIVISION ‎[15/06/26, 5:23:45 PM] EE Ramanagar: ‎image omitted ‎[15/06/26, 5:23:46 PM] EE Ramanagar: ‎image omitted ‎[15/06/26, 5:23:46 PM] EE Ramanagar: ‎image omitted ‎[15/06/26, 5:23:47 PM] EE Ramanagar: ‎image omitted ‎[15/06/26, 5:23:47 PM] EE Ramanagar: ‎image omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">12/06/26</td>
@@ -448,7 +461,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir ,it is regretted to inform that a non departmental fatal accident has occurred to 50 Years old man in KGF Sub division Victim …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir ,it is regretted to inform that a non departmental fatal accident has occurred to 50 Years old man in KGF Sub division Victim Name: Santhosh Kumar S/O Subramani Age: 50 years Place of accident:Majaraguttahalli Poultry farm Feeder:MF 10 Adampalli NJY MUSS:KGF Time:about 8:20 PM Date:12.06.2026 A fatal non departmental electrical accident has occurred  at majaraguttahalli poultry farm in Rpet2 section of KGF Subdivision, the incident has occurred while the victim was unauthorisedly extending  power supply from one shed to the other shed, he has unauthorisedly tapped power supply through service main from the nearby secondary pole and fixed an board with MCB in one shed and while he was extending the load wire to the next shed the incident has occurred. No fault on BESCOM side Detailed report follows. ‎[12/06/26, 11:26:16 PM] Maruthi T SE Central Circle: 2400 format surveyed details Indiranagar consolidated 12.06.2026.pdf • ‎1 page ‎document omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">11/06/26</td>
@@ -456,7 +471,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected, Sir/Madam...  I regret to inform you that a fatal non- departmental  electrical accident occurred to consumer on 11-06-…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected, Sir/Madam...  I regret to inform you that a fatal non- departmental  electrical accident occurred to consumer on 11-06-2026 at Sanikere village in Sanikere section of Challakere Sub division.  The details are as follows. 1)	Name of the section : Sanikere 2)	Name of the sub div : Challakere 3)	Victim Name : Sri Thimmanna S/o Kenchappa  Hiremadure Village 5)	Date &amp; Time of occurrence : 11-06-2026, Between  12:00 to 01:00 PM 6)	 Volage class : 230Volts, 100KVA  veerkariyappa tc TIMS: 161040207-138 7)	Name of Feeder: F02 Kamathamrikunte IP feeder 8)	Name of Station: 66/11 KV Sanikere MUSS 9)	Place of Occurrence: In the agricultural land of Sri Siddappa S/o Sidlingappa R/o Sanikere village  BRIEF SUMMARY:-  As per the report of Section Officer Sanikere and Aee Chellakere sub division , the victim  named Thimmanna got electrocuted while starting the IP set by touching the damaged starter panel box,  and death occurs .  Detailed report submitted later. ‎[11/06/26, 6:23:35 PM] EE Magadi: ‎image omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">11/06/26</td>
@@ -464,7 +481,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regretted to report that fatal non departmental electrical accident occured to  Sri Ajaya. S/O Lagumappa Age:…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected Sir, It is regretted to report that fatal non departmental electrical accident occured to  Sri Ajaya. S/O Lagumappa Age: 28 years on 10/06/26 at around 08:30 PM  in Ramaghatt village, O &amp; M Section Ucchangidurga  of Telagi Sub-division.                                                                                                                                                                      1)	Name of the section: 	Ucchangidurga 2)	Name of the sub div: 	Telagi 3)	Date &amp; Time occurrance: 10/06/26 around 08:30 PM 4)	 Volage class:  230 V                                     5) Fatal/Non Fatal :  Fatal.                        6) Departmental/ Non Departmental: Non Departmental.                                                             7) Electrical/Mechanical : Electrical. 9)	Name of Feeder:  F2-Chatnahalli NJY 10)	Name of Station: 66/11kV Ucchangidurga MUSS 11) Place of Occurance:  Ramaghatta village. BRIEF SUMMARY: - As per the preliminary information reported by section officer Uchangidurga, the victim unauthorisedly availed power supply to his cattle shed by hooking service wire to LT line emanating from Kurubageri village 25kVA( TIMS code: 6581 ) while attempting to skin out the Service wire through his mouth came in contact with live service wire and got electrocuted. The victim was shifted to near by Hospital for further treatment. The detailed report will be submitted at the earliest. ‎[11/06/26, 4:39:48 PM] EE Kanakapura: ‎image omitted ‎[11/06/26, 4:39:48 PM] EE Kanakapura: ‎image omitted ‎[11/06/26, 4:39:49 PM] EE Kanakapura: ‎image omitted ‎[11/06/26, 4:39:49 PM] EE Kanakapura: ‎image omitted ‎[11/06/26, 4:39:50 PM] EE Kanakapura: ‎image omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">10/06/26</td>
@@ -472,7 +491,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regretted to inform that Non Departmental, Non-fatal Electrical Accident Occurred on 10.06.2026 around 08:45A…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected Sir, It is regretted to inform that Non Departmental, Non-fatal Electrical Accident Occurred on 10.06.2026 around 08:45AM to N Siddaraju S/o Nagaraju.G at Mallasandra Palya village, Kasaba Hobli in O &amp; M Section Siddarthanagara of Tumakuru Rural Sub Division-2, Tumakuru Division. 1)	Name of the section		 : Siddarthanagara 2)	Name of the sub div		 :0 RSD-2, Tumakuru 3)	Name of the person		 : N Siddaraju S/o Nagaraju.G 4)	Sex  &amp; age               		  :  Male, around 28Years 5)	Date &amp; Time occurrence		  : 10.06.2026, around 08:45 AM  , 6)	Departmental / non Departmental :  Non-Departmental 7)	Fatal / Non-Fatal  	   	 	  : Non Fatal 8)	 Volage class			  :  11000Volts , 9)	Name of Feeder			 :  F07-HALANOORU IP Feeder 10)	Name of Station			 : 66/11 KV Melekote MUSS 11)	Place of Occurance		 : Mallasandra Palya village, Sy no: 53/1, Kasaba Hobli, Tumkur. BRIEF SUMMARY:- As per information from Siddarthanagara Section Officer,  Electrical Accident occurred to Non departmental Person at Mallasandra Palya village limits. As per information given from local people, while plucking the coconut with Aluminium Fibre Stick unfortunately came in contact with nearby 11KV line &amp; got electrocuted and injured, immediately took injured person to Siddartha Medical Hospital for first aid treatment, then for further treatment shifted to Bengaluru. In this accident there is no negligence from BESCOM. Detailed report will be submitted later. ‎[10/06/26, 6:14:55 PM] EE Chikkaballapura: EE BESCOM CHIKKABALLAPUR ಮತ್ತು EE KPTCL ಗೌರಿಬಿದನೂರು ಅವರ  ನಿರ್ದೇಶನದ ಪ್ರಕಾರ chakavelu muss ನಲ್ಲಿ 10/06/2026 [f15] ಪಿಎಂ ಕುಸುಮ್ ಸಿ ಯೋಜನೆಯಡಿಯಲ್ಲಿ 6.7 ಮೆಗಾವ್ಯಾಟ್ ಸೌರಶಕ್ತಿಯನ್ನು   ಹೊಸ 11 ಕೆವಿ FEEDER [ZERO LOAD] ಸಂಜೆ 5.15 ಕ್ಕೆ ಫೀಡರ್ ಚಾರ್ಜ್ ಮಾಡಲಾಗಿದೆ GOS ವರೆಗೆ. ಮತ್ತು ಸಂಜೆ 5.25 ಕ್ಕೆ MG MEIL Gos ವರೆಗೂ ಚಾರ್ಜ್ ಮಾಡಲಾಗಿದೆ. ‎image omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">09/06/26</td>
@@ -480,7 +501,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  I regret to inform that Non Departmental  fatal accident occurred to Sri.S Naveen kumar s/o Late.Srinivas reddy on…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir,  I regret to inform that Non Departmental  fatal accident occurred to Sri.S Naveen kumar s/o Late.Srinivas reddy on 09-06-2026 at  Baramsagar village  in O&amp;M-2 section in Challakere Sub division.  The details are as follows. 1)	Name of the section :  O&amp;M-2 2)	Name of the sub div : Challakere 3)	Name &amp; Address : Sri.S Naveen kumar s/o late Srinivasreddy,Baramsagar village,Challakere Tq 4) Father&#x27;s Name :Late.Srinivas reddy 5) Age: 37years approximate. 6) Deportmental/ Non Departmental: Non Departmental. 7)	Date &amp; Time occurrence : 09/06/2026, around 11:00 am 8)	 Volage class : 230 volts 9)	Name of Feeder: F01 Pavagada Road feeder 10)	Name of Station: 66/11 KV Challakere MUSS 11)	Place of Occurrence: Sri.Late Srinivasreddy farm,Baramsagar village.  BRIEF SUMMARY:-  As per the spot sri.Naveen kumar while starting the  Irrigation pumpset victim unknowingly came contact with the starter box got electrocuted, and death occurs. Detailed report submitted later.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">08/06/26</td>
@@ -488,7 +511,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir, It is regretted to inform that an Non-fatal electrical accident has occurred to a Sri Mohankumar. N ,Powerman at S…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">*Respected sir, It is regretted to inform that an Non-fatal electrical accident has occurred to a Sri Mohankumar. N ,Powerman at Somashettihalli Canal near in Nallur section, of Channagiri Sub Division, on 07/06/2026 at about around 2:40 pm The details are as follows :-                                                                                                         1. Victim name : Mohankumar.N,Power Man 1. Accident: Non fatal 2. Departmental/Non-Departmental:-Departmental 3. Date of accident: 07/06/2026 4. Time:- Around  02:40 PM 5. Location:- Near Somashettihalli Canal 6.Voltage: 11 KV 7.Feeder: F01 Arishinagatta IP  8.MUSS: 66/11KV Lingadahalli 9. Type of accident: electrical and mechanical 10.Reason:  As per preliminary report of Section Officer of Nallur,and Aee CNg, Sri Mohankumar.M ,Power man, while working on F01 Arishinagatta feeder&#x27;s DOLO pole near Somashettihalli Canal electrical accident happened due to back feeding of F06-Shanthisagara NJY feeder fell down to ground , immediately shifted to Channagiri Govt Hospital for first aid treatment and then Shifted to Manipal Hospital, Udupi for further treatment. The detail report follows. Executive Engineer (Ele) Davanagere Division</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">06/06/26</td>
@@ -496,7 +521,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir, It is regretted to inform that an Non-fatal electrical accident has occurred to a Sri Avinash reddy, Mech-2 at nea…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">*Respected sir, It is regretted to inform that an Non-fatal electrical accident has occurred to a Sri Avinash reddy, Mech-2 at near Muttu Hotel, SP office road, in unit-3 section, of City Sub Division-2, Davangere on 06/06/2026 at about around 3:00 pm The details are as follows :-                                                                                                         1. Victim name : Avinash Reddy, Mech-2 2. Accident: Non fatal 3. Departmental/Non-Departmental:-Departmental 3. Date of accident: 06/06/2026 4. Time:- Around  03:00 PM 5. Location:- Near Muttu Hotel , SP office road. 6.Voltage: 11 KV 7.Feeder: F07 Shivanagara  8.MUSS: 66/11KV Yaragunta 9.Reason:  As per preliminary report of Section Officer of Unit-3 and Aee Csd2 ,Sri Avinash reddy, Mech-2, while working on F19-STP feeder UG  cable pothead work on 11 KV DP structure, due to induction of F07-Shivanagara feeder fell down to ground, immediately shifted to City Centre Hospital, Davangere for first aid treatment and further to Manipal Hospital, Udupi for further treatment. The detail report will be submitted latter.  Executive Engineer (Ele) Davanagere Division.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">06/06/26</td>
@@ -504,7 +531,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  It is regretted to report that a non-departmental, Fatal Electrical accident has occurred near SBI Junction Electr…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir,  It is regretted to report that a non-departmental, Fatal Electrical accident has occurred near SBI Junction Electronic City phase-1 on 06-06-2026 at around 4.30 pm  The details are as follows: 1. Name :Yesudas 2. HUMAN: Human 2. Age: 25 3. Sex: male 4. Date of accident: 06-06-2026 5. Time: around 4.30 pm 6. Location: SBI Junction 7. Voltage: Not known 8. Feeder: F-12 9. MUSS: 66/11kV Velankani MUSS  *Brief Description* It is Regretted to inform that,  Non-Departmental, Fatal, Electrical accident has occurred on 06-06-2026 at about 4.30 pm near SBI JUNCTION  Electronic City phase 1  The DAS AMC team for DAS LRC/LBS repair and maintainance carried out for 2 LBS at different locations. The incident occurred while carrying out repair and maintainance at 3rd LBS under the supervision of AE DAS, JE ELECTRONIC CITY and a Linemen Electronic City.  The victim and other person climbed pole and have worked for a duration of 15-20 min in the same pole. While Sri Yesudas was observed electrocution, the other person doesn&#x27;t observe any wounds and found healthy.  The Victim admitted to Kaveri Hospital , Electronic City and declared dead.  It was inspected and found that, both 11kv  regular and alternate sources are switched off and earthing rods were connected to pole. The exact cause of death is not known , The detailed report will be followed.  *Regards* EE HSR</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">06/06/26</td>
@@ -512,7 +541,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, We regret to inform you that Electrical  accident Non Departmental/  non fatal) 4 Nos. occurred  @ 10:32 Am on  Dat…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, We regret to inform you that Electrical  accident Non Departmental/  non fatal) 4 Nos. occurred  @ 10:32 Am on  Dated : 06-06-2026   in   West   O &amp; M   section, CSD-1 sub-division, Tumkur division. 1)Name of the victim: Zabeen taj, hasheena taj, Rahil, Shanwaaz 2)Age of the victim: 50, 28, 34, 25 3)Fatal/Non fatal:     NonFatal 4)Departmental/Non departmental : Non departmental 5)Human/animal: Human 6)Date of accident :06/06/2026 7)Time of accident:  10:48AM 8)location: GCR colony, Santepet main road,Tumkur. 9)Voltage level: 11KV 10)Feeder: TF-12 Chikpete Feeder 11)Muss : Tumkur Muss 66/11kv 12)Brief report: - As per the field inspection conducted by the Assistant Executive Engineer and  Assistant Engineer (Electrical), west O&amp;M Section, CSD-1 Subdivision, the preliminary report is as follows: At GCR colony Santhepete Main Road residential house of Smt. Zabeen Taj has a marriage function in her house. To this function they errecting  temporary tent house on the house building while errecting this tent house errecting labour touches the rod to 11KV line and gets electricuted and this accident occurs.  Assistant Engineer (Ele), west section CSD-1 BESCOM, Tumkur. ‎[06/06/26, 4:12:11 PM] EE Jayanagar: GO UDD 334 MNU 2025 (p) OC &amp; CC .pdf • ‎2 pages ‎document omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">03/06/26</td>
@@ -520,7 +551,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir It is regretted to inform that fatal ,non human electrical accident occurred to two Cows (animal)in Yadiyur Section Yadiyur s/…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir It is regretted to inform that fatal ,non human electrical accident occurred to two Cows (animal)in Yadiyur Section Yadiyur s/d Kunigal divn Details 1.Ower of the animals: Malleswaraswamy s/o Kariyanna Kakkepalya Yadiyur 2.Date and time of accident: 2.6.2026 Around 2.45 pm cows female(2 nos) 1. Fatal/non fatal:fatal  3. ⁠voltage: 230v 4. ⁠DTC: 100kva kakkepalya ip dtc 5. ⁠Feeder:F9 kantanahally ip feeder 6. ⁠MUSS: 66/11 kv jiddigere muss 7. ⁠Accident premises: In the agricultural land sy no.31 of  Kantanahally Brief report As per the report of JE Yadiyur while two cows during eating grass come in contact to the snapped conductor and got electricuted and died Detail report will be submitted later</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">29/05/26</td>
@@ -528,7 +561,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir It is regretted to inform you that a Departmental non fatal electrical/mechanical accident occurred at LT line of  F…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir It is regretted to inform you that a Departmental non fatal electrical/mechanical accident occurred at LT line of  F3 Hejjala feeder near judicial layout In Manchanayakanahalli O&amp;M, Bidadi sub division, Ramanagar division. Details are as follows 1. Name of the victim &amp;  Designation : sri Siddegowda Mechanic grade -2 2. Sex &amp; age: Male, 48 year 3. Date of accident : 29/5/2026 4. Time: arround 2:30 PM 5. Location : Judicial Layout Arch 250 KVA arch TC 6. Station : 66/11 KV Hejjala Muss. 7. Brief Reports : As per the preliminary report by junior Engineer M N Halli section victim got electric shock and fell down  while providing burnt out TC lead wire joint in 250 KVA judicial layout Arch TC and got some mechanical injury n Immediately shifted  to near private clinic at SVT colony for first aid  treatment. After first Aid treatment victim has been shifted to Forties Hospital Bannergatta Bangalore for  further treatment. 8. Reason for accident :- Suspected that UPS supply reversed to LT line .                             detailed report will follows . For your kind information sir</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">25/05/26</td>
@@ -536,7 +571,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">I regret to inform that a departmental electrical non-fatal accident has occurred to Sri Ramesh M.K., Mech Grade-II, working under…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">I regret to inform that a departmental electrical non-fatal accident has occurred to Sri Ramesh M.K., Mech Grade-II, working under T.S. Halli O&amp;M Unit of Hoskote Sub-Division.  Brief particulars of the incident are as follows:  1) Section: T.S Halli O&amp;M 2) Date &amp; Time of Occurrence: 25.05.2026 at around 4:10 PM 3) Details of Victim: a) Name: Sri Ramesh M.K. b) Age: 52 years 4) Nature of Accident: Non-Fatal 5) Type: Electrical &amp; Mechanical 6) Department/ Non-Depart: Departmental 7) Feeder: F2 Koraluru 11 KV Feeder 8) Station Name: 66/11 KV AWHO MUSS 9) Voltage Level: 440 Volts 10) Place of Occurrence: Near Church, Mallasandra Village  Brief Description of the Incident:  As per preliminary information received from the Section Officer, T.S Halli O&amp;M Unit, over phone, Sri Ramesh M.K., Mech Grade-II, met with an accident on 25.05.2026 at around 4:10 PM while carrying out tree trimming work of F2 Koraluru 11 KV feeder near Church, Mallasandra village.  During the course of work, the victim reportedly received a minor electric shock and subsequently fell down from the electric pole.  Immediately, he was shifted to ARVI Hospital, Hoskote for first aid treatment and later referred to Manipal Hospital, Whitefield for further medical care. As per the preliminary medical opinion, the victim is out of danger.  The detailed report will be submitted  Executive Engineer Hosakote</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">25/05/26</td>
@@ -544,7 +581,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform that an Non fatal, departmental,  Mechanical accident occurred junior power man of Mayasa…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, It is regretted to inform that an Non fatal, departmental,  Mechanical accident occurred junior power man of Mayasandra section Turuvekere subdivision, Tiptur division. Details are as follows 1) Name of the Victim:-  Kanakappa P Madar s/o Parasappa aged  about 30 years , 3)Sex:  male 4) Date &amp; time of occurrence:  25/05/2026 at around  10:45am 5) Maysandra section office premises 6) Fatal/ non-fatal: - Non fatal 7) Electrical/mechanical:  Mechanical 8) Dept/Non dept:  - Department 9) Brief report: As per the preliminary report received from the Section Officer, Sri Narayanappa N Assistant Power man was involved in the mechanical accident while Load the Repaired Good 63 kva TC for the tractor which is Replaced for Faulty 63 Kva TC of Ambaladebanahalli village, Unexpectedly TC was fall down  and the victim was injured for his shoulder.  Shri Kanakappa P madar sustained injuries to his Shoulder and neck. After First aid treatment in Mayasandra Government Hospital,He has been admitted to Adichunchanagiri Hospital Bellu cross for necessary medical treatment.  EE BESCOM Tiptur division</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">24/05/26</td>
@@ -552,7 +591,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
-          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir,*  It is regretted to inform you that a  mechanical accident occurred to &quot; Bhumika D/O Santhosh Arasikere (aged 11 …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">*Respected sir,*  It is regretted to inform you that a  mechanical accident occurred to &quot; Bhumika D/O Santhosh Arasikere (aged 11 years )&quot;,  near her house , at Shantinagar village in Telagi O&amp; M  section of TELAGI sub division. Harihara   division.  *Details are as fallows-*  1) Section: O&amp;M- Telagi ,     Telagi Sub division  2) Date &amp; time of occurrence:  24/05/2026 at around 4:55 pm.  3) Victim: Bhumika D/O Santhosha Arasikere.  4) Fatal/ non fatal: Non fatal  mechanical accident.  5) Electrical/mechanical: Mechanical  6) Dept/Non dept: Non-dept  7) Feeder : 11kV F8 Vatlahalli NJY  8) Muss:66/11kv Telagi MUSS  9)  Voltage 11kv/ 400volts: 400Volts  10) Place of incidence:  Near residence of sri. Santhosh Arasikere in Shantinagar village, Harapanahalli Taluk.  11) Brief report: As per the report of Section officer Telagi , on 24.05.2026 at about 4:55PM, Sri. GURUBASAPPA SINDHOGI belongs to Shantinagar village was trimming Neem tree branches without intimation to BESCOM, , While trimming Neem tree branches, trimmed branch fell on LT line passing near to that Tree. Due to the fall of big tree branch on LT line, 8mtr PCC pole broken and fell on &quot; Bhoomika d/o Santhosh &quot; playing near to her home. As such, she suffered with mechanical injury. Immediately she was taken to Hospital for treatment. Detailed report will be sumbitted at the earliest.  EE Harihara Division</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">24/05/26</td>
@@ -560,7 +601,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir, It is regretted to inform that an fatal electrical accident has occurred to a COW at Bethuru village IP limits, in…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">*Respected sir, It is regretted to inform that an fatal electrical accident has occurred to a COW at Bethuru village IP limits, in Elebethuru section, of Rural  sub division, Davangere on 23/05/2026 at about 05:00PM The details are as follows                                                                                                                                             1. Owner name : Srmt Kariyamma at Bethuru Village limits 2.Accident: 01 No of Cow fatal 3.Date of accident: 23/05/2026 4.Time:- 05:00PM 5.Location:- 63 KVA Ambasappa Badavane IP DTC Bethuru village 6.Voltage: 440V Phase to Phase/ 230V Phase to Neutral, Service Mains wire 7.Feeder: F09 Bethuru IP 8.MUSS: 66/11KV Avaragere 9.Reason:  As per so report due to heavy Wind and Rain with lightning and thunder on yesterday evening, the service mains wire of 63 KVA  Ambasappa Badavane IP DTC was snapped and fallen on the boundary fence of the Chandrappa agricultural land. As a result electric current has flown through service mains wire and due to which the boundary metallic fence is charged on LT voltage of 230V phase to Ground. On 23/05/2026 around 05:00PM, the Cow belonging to Kariyamma of Bethuru Village while grazing, accidentally came in contact with electrically charged metallic fence, due to which cow got electrocuted and died at spot. The detail report will be followed up.  EE Davangere division</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">23/05/26</td>
@@ -568,7 +611,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is  regretted to inform that a non-fatal non-departmental electrical accident occurred in Amrutur section Yadiyur S/D Kuni…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir, It is  regretted to inform that a non-fatal non-departmental electrical accident occurred in Amrutur section Yadiyur S/D Kunigal Division 1.Name of the victim:Nagraj S/o Thimmaiah KT Palya Amrutur hobli Kunigal Taluk 2.Sex - Male 3.Date and time of the accident : 22|05|2026 at 12.15 pm (approx) 4.Fatal/Non fatal : Non-fatal 5.Departmental/Non-departmental: Non-departmental 6.Feeder and Muss: F5 KaggalPura Feeder 66/11 KV Muss Amrutur 7.Place of accident: Coconut garden of victim KT Palya 8.Voltage:11 KV Brief report : as Per the preliminary report of JE(Ele) Amrutur,Yadiyur S/D that the victim Sri Nagraj S/O Thimmaiah KT Palya while plucking coconuts using metallic rod,unfortunately the metallic rod touches the 11 KV line  the victim got electricuted and injured and immediately he was taken to  Hospital for treatment and detailed report will be submitted later.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">23/05/26</td>
@@ -576,7 +621,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regretted to inform you that a Non Departmental Fatal  Electrical accident occurred on 23-05-2026 at Kasappan…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected Sir, It is regretted to inform you that a Non Departmental Fatal  Electrical accident occurred on 23-05-2026 at Kasappanahalli Village limit area in Mathodu section of  Srirampura subdivision, Chitradurga Division.  The report  as follows 1) Name of the section: Mathodu 2)Name of the sub div:  Srirampura Subdivision 3) Name of the person: Sri Doddaraju    S/O  Doddakariyappa  Kasappanahalli Village Chitradurga District 4) sex &amp; age: Male, 40 years 5) Date &amp; time occurrence: 23-05-2026,around  03:15 PM 6) Department/Non Departmental: Non Departmental 7) voltage class:  HT 11KV Class 8) Name of the feeder: F15 Kasappanahalli IP feeder 9) Name of the station: 66/11kv Mathodu muss 10) place of   accident:  sy no  Brief report: As per primary reported by SO  Mathodu &amp; AEE Shrirampura, The incident occurred while  cutting coconut tree branch , accidentally came in contact with 11kv line near the tree and  electrocuted and died at spot in neighbours land.  There is no negligence of BESCOM officials and staff. The detailed report will be submitted later.  Executive Engineer, BESCOM, Chitradurga</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">22/05/26</td>
@@ -584,7 +631,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform that Non departmental  fatal accident  to Subhash  ( contract labour) has been occurred a…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, It is regretted to inform that Non departmental  fatal accident  to Subhash  ( contract labour) has been occurred at amarjothi layout hebbal Limits Hebbal section of C4 sub division  on 22.05.2026 at around  4:10pm The details are as follows: 1. Human  : SUBHASH s/o BEEMANNA 2. Age: apprx 25years 3. Sex: male 4. Date of accident: 22/05/2026 5. Time:around  4:10pm 6. Location:  Amarjothi layout hebbal limits 7. Voltage: 8. Feeder:  F15 HEBBAL MUSS feeder 9. MUSS:220/66/11KV hebbal 10. Brief Report: Brief report:  As per the oral statement of junior Engineer hebbal Shri pratap who was present at spot doing supervision of work , the victim Sri subash  S/o  , BEEMANNA was working on 3GOS structure jump replacement  work  the victim has climbed the 11kV pole using bamboo ladder while working for around 15 mins one of the 2 labours namely subash  working on spun pole got unconscious and he was brought down and admitted to baptist hospital  where he was declared dead. For instance the cause for the accident is not known and need to be analysed. the  detailed report will follows. Regards Executive engineer Hebbal division.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">19/05/26</td>
@@ -592,7 +641,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is regretted to inform that a Mechanical Non-Departmental Fatal and Non-Fatal accident occurred in the O&amp;M-2 Section of Ne…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir, It is regretted to inform that a Mechanical Non-Departmental Fatal and Non-Fatal accident occurred in the O&amp;M-2 Section of Nelamangala Sub-Division, Nelamangala Division on 19.05.2026. The details are as  follows Name and Details of Victims Sri Annappa S/o Revanappa, Aged 28 years,( Fatal) Sri Anil, Aged 22 years, (Non-Fatal) 1.Name of the Sub-Division : Nelamangala Sub-Division 2.Name of the O&amp;M Unit : O&amp;M-2 Section 3.Date and Time of Occurrence : 19.05.2026 at around 04:00 PM 4.Location of Occurrence : Kukkanahalli Village, Bangalore North Taluk 5.Departmental / Non-Departmental : Non-Departmental 6.Nature of Accident : Mechanical Fatal and Non-Fatal Accident 7.Electrical / Mechanical : Mechanical 8.Station / Feeder &amp; System Voltage : 66/11 kV Nelamangala MUSS, NF-27 11 kV Feeder System  Brief Report: As per the preliminary report submitted by the Assistant Engineer, O&amp;M-2 Section, the accident occurred while carrying out Link Line work on 19.05.2026 at around 04:00 PM. During the work, both the victims, Sri Annappa and Sri Anil, slipped from the top of the pole. after the incident, immediately both injured persons were shifted to the nearest hospital for treatment. However, Sri Annappa was declared dead by the doctor. Sri Anil is under treatment. The detailed report will be submitted later Sir.  EE Nelamangala.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">19/05/26</td>
@@ -600,7 +651,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
-          <td style="font-size:12px;color:#444;max-width:300px">It’s going towards LT AB cable, how did it has electrocuted? Whether it has returned back towards DTC structure and got electrocut…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">It’s going towards LT AB cable, how did it has electrocuted? Whether it has returned back towards DTC structure and got electrocuted?</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">19/05/26</td>
@@ -608,7 +661,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is regretted to inform that a One HF Cow Died due to Electricution in Melur O&amp;M Section  in Shidlaghatta Rural Sub Divisio…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir, It is regretted to inform that a One HF Cow Died due to Electricution in Melur O&amp;M Section  in Shidlaghatta Rural Sub Division around 6:00 to 6:30 AM  on 19/05/2026. The details are as follows: 1. Name of the Cow owner: Gowramma W/o muniraju. Mallur , Jangamakote Hobli, Shidlaghatta Taluk 3. Sex : Female Cow 4. Date of accident 19/05/2026. 5. Time :about 6:00-6:30 AM 6. Location: Pragathi Bank 63 KVA Village TC 7. Voltage Class:440V 8. Name of the Feeder:F5-NJY Feeder 9. Sub Station: 66/11kV S/s Melur 12. Reason: As per the preliminary report, one of the HF Cow Passing near Transformer Center and unexpectedly cow body touched TC Structure and got Electrocuted and Died. suspicious due to grounding and Suspected neutral failure.  The details report will be submitted.. ‎[19/05/26, 5:56:19 PM] EE Chikkaballapura: ‎image omitted ‎[19/05/26, 5:56:20 PM] EE Chikkaballapura: ‎image omitted ‎[19/05/26, 5:56:20 PM] EE Chikkaballapura: ‎image omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">19/05/26</td>
@@ -616,7 +671,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir/Madam, With reference to the above subject, it is submitted that a fatal electrical accident occurred on 18-05-2026 at about 1…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir/Madam, With reference to the above subject, it is submitted that a fatal electrical accident occurred on 18-05-2026 at about 10:20 PM in the jurisdiction of USD O&amp;M-4, Kolar. The victim, Master Mahboob, aged about 6 years, son of Imtiyaz, resident of 1st Cross, Phool Shah Mohalla, Kolar, had attended the 40th death day function of his relative along with his parents. At about 10:20 PM,  I/C AE Sri M. Vijay Kumar received  call from a resident informing that an electrical accident had occurred to a boy while he was walking beneath the pendal erected near the function place. Immediately after noticing the incident, he switched off the power supply by tripping Feeder F7 Kolar Town fed from 220/66/11 KV MUSS, Kolar. Immediately there after, the I visited the accident spot and conducted a preliminary inspection. During inspection, it was observed that the ground surface was wet due to heavy rain and wind,  the local residents and relatives present at the spot. It was also learnt from the public present that the LT ACSR conductor of one phase had snapped, and the victim who was in close proximity came into contact with the live conductor and sustained electrocution, resulting in a fatal electrical accident. The victim was immediately shifted to SNR Hospital, Kolar, for treatment, where the doctors declared him brought dead. The exact cause of the accident is yet to be ascertained and the department is awaiting the post-mortem report for detailed findings. Further, the relatives of the deceased have lodged a complaint in the local police station regarding the incident. This report is submitted for your kind information and further necessary directions. 1.Name of the Victim : Master Mehboob 2. Name of the father : Mr Imtiaz 3. Sex                            : Male 4. Age                            :06 yrs 5. Date and time of the incident :18-05-2026 @ 22.20 pm 06. Fatal or non fatal : fatal 07. Departmental or non department : non department 08. Human or animal : Animal 09. Electrical or mechanical : Electrical 10. Class  of voltage : 230V 11. Name of the feeder : F 7 town feeder 2 20 / 66 / 11KV muss Kolar.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">18/05/26</td>
@@ -624,7 +681,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir/Madam, It is deeply regretted to inform you that, today at around 6PM.A Animal fatal Electrical Accident has occurre…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir/Madam, It is deeply regretted to inform you that, today at around 6PM.A Animal fatal Electrical Accident has occurred.A cow has electrocuted and died near Traffic police station back side,5th block ,Nagarabhavi 2nd stage,Nagarabhavi section,N8 sub division.  Detail report:- Today at around  7PM,AE,Mohan Kumar Nagarabhavi section has informed  me over phone.  The details are as follows. 1.MUSS : 66/11 KV Nagarabhavi Muss 2.Feeder : F-2 Gen park 3.Voltage Class: LT 230volts 4.Dtc: 250KVA ,DTC no:104 5. Victims: Animal Cow 6.Animal owner :Prakash  Cause of Accident : As seen at the spot , LT unauthorised UG cable was earthed due to heavy    Wind and Rain.The cow has came in contact with  LT UG cable and got electricuted, died.The detailed report will be submitted soon.  With regards,  AEE ,BESCOM,N8 subdivision.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">18/05/26</td>
@@ -632,7 +691,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regret to inform that a Non Departmental Non Fatal  Electrical accident occurred on *17-05-2026* at Yaragunta…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected Sir, It is regret to inform that a Non Departmental Non Fatal  Electrical accident occurred on *17-05-2026* at Yaragunta  Village limit area in Elebethur section of  Rural subdivision, Davanagere Division . The  Detail report  as follows 1) Name of the section: Elebethur 2)Name of the sub div:  Rural Subdivision 3) Name of the person: Sri Pratham S/o Nagaraj Yaragunta Village Davanagere District 4) sex &amp; age: Male, 8 years 5) Date &amp; time occurrence: 17-05-2026,around  11:45 AM 6) Department/Non Departmental: Non Departmental 7) voltage class:  LT 230 volts 8) Name of the feeder: F14-Yaragunta feeder 9) Name of the station: 66/11kv Yaragunta muss 10) place of   accident: Government Primary School, Yaragunta village  Breif report: As per primarily report by SO Elebethur, Due to the rain and wind, the service mains pipe above the school was bent and the service mains coming from the pole was down. It is learnt that a boy named Pratham, who was playing in the school grounds with the service mains wire that had fallen to the ground, accidentally came into contact with the service mains and was electrocuted.The detail report will be submitted later.  *EE  O&amp;M division, Davanagere BESCOM*</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">17/05/26</td>
@@ -640,7 +701,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is regretted to inform you that, a non departmental non fatal electrical accident was occurred  in the Bagaluru O&amp;M unit o…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir, It is regretted to inform you that, a non departmental non fatal electrical accident was occurred  in the Bagaluru O&amp;M unit of vidyanagar Sub division around 10:53pm  on 16.05.2026  The details are as follows:  1.	Name of the Victims:    (1)Zaweria kowsar(female)aged Around 35Years and (2)Sophian(male)aged around 15 years 2.	Date of       accident-16.05.2026 3.	Time of accident- around 10:53pm 4.	Location:Bagaluru colony, Bagalur. 5. Station Name: 66/11kv  vidyanagara Muss 6. Feeder Name :F-14 Uttanahalli feeder. 7. Voltage Class: 230 Volts 8.Name of DTC : 63KVA Govt Hospetal DTC.  Reason/Breef report : As per preliminary information received from the Bagaluru section officer, the victim who are 1.Zaweria kowsar(female) aged about 35years 2.Sophian(Male)aged about 15years, While coming to their home from out side on scooter,at 10:53pm due to fallan of single phase live conductor on rider,they met with Electrical accident with minor injuries. Immidiatly,the victims are shifted to Saralaya Hospetal for treatment. they are out of danger.  The detailed report will be submitted Later.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">16/05/26</td>
@@ -648,7 +711,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir,  It is regretted to inform that a  Departmental   NON Fatal mechanical Accident has occurred in hithlahalli Village…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected Sir,  It is regretted to inform that a  Departmental   NON Fatal mechanical Accident has occurred in hithlahalli Village in O&amp;m-3 Section of Shidlaghatta Sub-division on 16-05-2026 Around 2.30pm  The details are as follows:- 1.A.Name :Ravindra HM Age  : 52 years Sex: Male Designation: mechanic grade 2 1. B .Name : Anjanaiah PN Age: About 46 years Sex: Male Designation: Gangamen 2.Date of accident 16/05/2026 3.  Time: around 2:30 PM 4. . Location :  hithlahalli Village,near sonappa matta 5 . Voltage:11KV 6.  Feeder: F06  jagamakote agri feeder   7.MUSS: 66/11kV Shidlagatta, MUSS  8. Brief Description:-Departmental non fatal mechanical accident occurred on 16-05-2026 in hitlahalli village,o&amp;m-3 Section, Shidlaghatta Urban Sub Division.  It was found that, Ravindra HM mechanic-2 along with two of our gangamen (kishore and Anjanaiah PN) were replacing failed 63kva ip tc on a single pole structure . While revindra HM and Anjanaiah PN Were on the structure to erect transformer using chain pully,the single pole structure broke, which led to fall of Ravindra HM and,Anjanaiah PN to the ground. Both ravindra HM and gangamen Anjanaiah PN suffered minor injuries to leg.we have immediately brought gangamen Anjanaiah PN to the hospital and further checkups are being conducted by doctors to ascertain any injuries. ‎[16/05/26, 7:15:42 PM] EE Chinthamani: ‎image omitted ‎[16/05/26, 7:15:43 PM] EE Chinthamani: ‎image omitted ‎[16/05/26, 7:15:43 PM] EE Chinthamani: ‎image omitted ‎[16/05/26, 7:15:43 PM] EE Chinthamani: ‎image omitted ‎[16/05/26, 7:15:44 PM] EE Chinthamani: ‎image omitted ‎[16/05/26, 7:15:44 PM] EE Chinthamani: ‎image omitted ‎[16/05/26, 7:15:44 PM] EE Chinthamani: ‎image omitted ‎[16/05/26, 7:15:45 PM] EE Chinthamani: ‎image omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">13/05/26</td>
@@ -656,7 +721,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  I regret to inform that Non Deportmental  fatal accident occurred to Smt Rathnamma w/o Shivanna on 12-05-2026 at  …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir,  I regret to inform that Non Deportmental  fatal accident occurred to Smt Rathnamma w/o Shivanna on 12-05-2026 at  Upparhatty village  in O&amp;M-2 section in Challakere Sub division.  The details are as follows. 1)	Name of the section :  O&amp;M-2 2)	Name of the sub div : Challakere 3)	Name &amp; Address : Smt.Rathnamma w/o Shivanna,Upparhatty village,Challakere Tq 4) Husband Name :Shivanna 5) Age: 40years approximate. 6) Deportmental/ Non Deportmental: Non Deportmental. 7)	Date &amp; Time occurrence : 12/05/2026, around 03:45 pm 8)	 Volage class : 230 volts 9)	Name of Feeder: F07 Baramsagar njy  feeder 10)	Name of Station: 66/11 KV Dyavaranahally MUSS 11)	Place of Occurrence: Smt.Ratnamma w/o Shivanna construction house D upparhatty village.  BRIEF SUMMARY:-  As per AEE and Section Officer preliminary report victim Smt.Rathnamma while curing  the constructed house by using water sump motor, after completion of curing  while placing the motor inside the constructed house victim unknowingly came contact live wire got electrocuted, and death occurs. Detailed report submitted later.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">12/05/26</td>
@@ -664,7 +731,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir,*  It is regretted to inform you that a  Electrical accident has occurred to a  Buffalo ( owner : Sri. DODDAMANI RA…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">*Respected sir,*  It is regretted to inform you that a  Electrical accident has occurred to a  Buffalo ( owner : Sri. DODDAMANI RAVEPPA S/O KUBERAPPA ) and it was died due to LT wire snap  belongs to  100 KVA TIMMAPPA TEMPLE NEAR IP DTC in Haluvagalu O&amp; M  section of Telagi subdivision. Harihara   division.  *Details are as fallows-*  1) Section: O&amp;M- Haluvagalu,     Telagi Subdivision  2) Date &amp; time of occurrence:  12/05/2026 at around 6: 30 pm.  3) Victim: one BUFFALO Owner name:- Doddamani Raveppa S/O Kuberappa, Garbhagudi Village  4) Fatal/ non fatal: Fatal  5) Electrical/mechanical: Electrical accident  6) Dept/Non dept: Non-dept  7) Feeder : 11kV F3 GARBHAGUDI  IP  8) Muss:66/11kv HALUVAGALU MUSS  9)  Voltage 11kV/ 400volts: 230 volts  10) Place of incidence: OLD WW THIMMAPPA TEMPLE NEAR GARBHAGUDI village IP, village 100kVA DTC.(TIMS code : 161030207323)  11) Brief report: As per the report of Section officer Haluvagalu ,  due to heavy wind on 12.5.26 at about 06:15PM,  LT Line belongs to 100 KVA Garbhagudi Old WW Thimmappa temple IP DTC, LT line snapped on Road Buffalo moving on road accidentally came in contact with the live snapped LT conuctor  got electricuted, and died. Detailed report will be submitted at the earliest.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">12/05/26</td>
@@ -672,7 +741,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regret to inform that a Non Departmental Fatal  Electrical accident occurred on *12-05-20256* at Devarahalli …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected Sir, It is regret to inform that a Non Departmental Fatal  Electrical accident occurred on *12-05-20256* at Devarahalli  Village limit area in Devarahalli  section of  Santhebennur subdivision, Davanagere Division . The  Detail report  as follows 1) Name of the section: Devarahalli 2)Name of the sub div:  santhebennur Subdivision 3) Name of the person: Sri M.N.Onkarappa    S/O  Late Neelappa Devarahalli Village Davanagere District 4) sex &amp; age: Male, 45 years 5) Date &amp; time occurrence: 12-05-2026,around  09:45 AM 6) Department/Non Departmental: Non Departmental 7) voltage class:  LT 230 volts 8) Name of the feeder: F03 Devarahalli IP feeder 9) Name of the station: 66/11kv Devarahalli muss 10) place of   accident:  sy no 31/4 Devarahalli village  Breif report: As per primarily report by SO Devarahalli ,  The incident occurred while reparing of Electrical connection of his metal panel board of IP set, accidentally came in contact with grounded metal starter box and  electrocuted and died at spot in his land reg sy no 31/4 . There is no negligence of BESCOM officials and staff. The detail report will be submitted later.  *EE  O&amp;M  division,  BESCOM Davanagere</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">10/05/26</td>
@@ -680,7 +751,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir  It is regretted to inform that a non-departmental, fatal, electrical accident occurred to Sri Katanayaka S/o Late E…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected Sir  It is regretted to inform that a non-departmental, fatal, electrical accident occurred to Sri Katanayaka S/o Late Eranna, resident of Kariramanahalli, Barguru. He was working as a Gangman under Barguru Section Office, CSD Sira. The details are as follows: 1. Name of the Victim: Sri Katanayaka 2. Age of Victim: About 45 years 3. Sex: Male 4. Department / Non-department &amp; Fatal / Non-fatal: Non-departmental &amp; Fatal 5. Electrical / Non-electrical: Electrical 6. Date &amp; Time of Accident: 10-05-2026 at around 9:45 AM 7. Place of Accident: Naragondanahalli, Kenchappa Land 8. Voltage Class: 11,000 Volts 9. Feeder: F-15 Naragondanahalli NJY Feeder fed from 66/11 kV MUSS CB Gere  Preliminary Report:  As per the preliminary report submitted by the Aee CSD Sira &amp;  Section Officer, Barguru O&amp;M Section, during spot inspection it was found that the electrical accident occurred at around 9:45 AM on 10-05-2026. The victim, Sri Katanayaka, had accompanied our lineman to assist in attending the line fault work. During the course of the work, an 11 kV line conductor slipped and came into contact with the IP Set service mains messenger wire. Unfortunately, the victim accidentally came into contact with the charged portion and was electrocuted.  Immediately, with the help of the public and BESCOM staff, the victim was shifted to the local hospital and thereafter referred to the Government Hospital, Sira, for further treatment. After examination, the doctor declared that he was no more.   The detailed report will be submitted later.   EE Madhugiri</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">06/05/26</td>
@@ -688,7 +761,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform  that an. departmental, suspected mechanical fatal accident occured to, Sri Appa saheb Gh…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, It is regretted to inform  that an. departmental, suspected mechanical fatal accident occured to, Sri Appa saheb Ghatagi aged about 29 yrs at Sulikunte colony in  Doddakannelli O&amp;M of S11 Subdivison HSR Div at around 4:15 PM on 06/05/2026 The details  as follows 1.Name of the victim:Sri Appa saheb ghatagi 2.Age: 29 year 3.Sex: Male 4.Date of accident: 06/05/2024 5.Time: 4:15 pm 6.Location:  Sulikunte colony 7)11kv line :F03feeder feeding from  66/11kV Sulikunte MUSS 8)Reason: Appa saheb ghatagi , Umesh  Govindappa and gangman raju are gone to attend line cut fault of Sulikunte muss F3 feeder, at Sulikunte colony, opened GOS at Multi mart oppsite, Appa saheb ghatagi and Govindappa jalikatti  are claimbed Sulikunte colony TC no:- 04- 266, started for started for stringing , meanwhile appa saheb ghatagi fallen from TC structure, immidiately Govindappa jalikatti came down (no induction), may be suspected mechanical accident,  The information of the Detailed report will be submitted. This is for kind information  With regards.. EE HSR</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">03/05/26</td>
@@ -696,7 +771,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, I regret to inform that a non-departmental, non-fatal electrical accident occurred to Sri Thippanna, S/o Eranna, on…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, I regret to inform that a non-departmental, non-fatal electrical accident occurred to Sri Thippanna, S/o Eranna, on 02-05-2026 at 06:00 PM at Badavanahalli Village, under the Badavanahalli O&amp;M-1 Section of Madhugiri Subdivision.  Detail report:  1)Name of the section : Badavanahalli O&amp;M-1 2)Name of the sub div : Madhugiri 3)Name of the victim:Sri Thippanna  s/o Eranna 4)  Sex  &amp; age : Male, 49years 5)Date &amp; Time occurrence : 02.05.2026, at around 06:00 pm 6)Departmental / non Depart mental : Non Departmental 7)Volage class : 11KV 8)Name of Feeder: F13 Jayanagara IP feeder 9)Name of Station:66/11KV  Badavanahalli MUSS 10)Place of Occurrence :- Badavanahalli village  near Raju land  BRIEF SUMMARY:- As per the report of AEE Madhugiri &amp;  Section Officer, Badavanahalli O&amp;M-1, the victim—an unauthorized person—climbed an electric pole without obtaining prior permission and came into contact with an 11 kV live conductor, resulting in electrocution. He subsequently fell from the pole and sustained injuries. The incident was noticed by the public, and he was immediately shifted to the nearest government hospital in Sira.                               There is no fault on the BESCOM side.                                   A detailed report will be submitted later.  Regards EE Madhugiri</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
@@ -704,7 +781,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#f4f4f4;color:#666;border:1px solid #ddd">Unknown</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir, Informed to aee s9 and aee s5 to visit the location to find out the details. Now I am at vega city mall accident place along …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir, Informed to aee s9 and aee s5 to visit the location to find out the details. Now I am at vega city mall accident place along with electrical inspectorate. Going to yarabanagar to know the details. Will update you sir.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
@@ -712,7 +791,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
-          <td style="font-size:12px;color:#444;max-width:300px">There is a tv news saying that a muslim boy aged 17yrs dead in yarabnagar due to electric shock and the body is in Bowring hospita…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">There is a tv news saying that a muslim boy aged 17yrs dead in yarabnagar due to electric shock and the body is in Bowring hospital. Please confirm this news</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
@@ -720,7 +801,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">I regret to report that   Non Departmental fatal electrical accident to 1no of Goat  owned by the Sri. T Suresh s/o H Thippeswami …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">I regret to report that   Non Departmental fatal electrical accident to 1no of Goat  owned by the Sri. T Suresh s/o H Thippeswami  Mallurahatti on 28-04- 2026 at about 4:52PM  at Mallurahatti village  in Nayakanahatti Section of Thallak subdivisivon Detail report: 1)Name of the section : Nayakanahatti 2)Name of the sub div : Thallak 3)Name of the person/property owner : 1Nos of Goat owned by T Suresh s/o Thippeswamy 4)  Sex  &amp; age : 1No of Goat 5)Date &amp; Time occurrence : 28/04/2026, at around 04:52PM 6)Departmental / non Depart mental : Non Departmental 7)Volage class : LT 433volts 8)Name of Feeder: F10- Halejogihatty NJY feeder 9)Name of Station: 66/11 KV  Nayakanahatti MUSS 10)PLACE OF OCCURENCE:-Mallurahatti Village 25kva Dtc  BRIEF SUMMARY:- As per Information got  from section officer Nayakanahatti electrical accident occurred to 1No of Goat owned by T Suresh s/o Thippeswamy  due the Return supply in neutral earthing pipe Due to LT line fault accured by Faulty Refrigerator, as per the report given section officer and information given by villagers,  Detailed report will be submitted later.  AEE Thallak sub division</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
@@ -728,7 +811,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir/Madam, As per the preliminary report from local people at kodikannur village Prabhu s/o Rangappa aged around 52 has been drunk…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir/Madam, As per the preliminary report from local people at kodikannur village Prabhu s/o Rangappa aged around 52 has been drunken and climbed a tree in which a 11 KV un bundled HT F11  kammdevanahali   feeder crossed and he was fell down from tree and got injured and got hospitalized and further he died ..so  he&#x27;s relations given compliant to local police station    because of electrical shock he was fell down from tree and got died ..we are waiting  final PM report for declaration of final report .. 1) Name of the victim: prabhu  S/O Rangappa  Karipalli village 2) Age: around 52 years 3) Sex: Male. 4) Date &amp; time of occurrence: 28.04.2026 around 5:20 pm 5) Fatal/ non fatal:  Fatal. 6) Place of accident: kodikannur 7) Departmental/Non departmental: Non departmental. 8) Electrical/Mechanical: waiting for PM report 9) Voltage class: 11 KV. 10) Name of the feeder: F11  kammadevanahalli feeder feeding from Tamak 66/11KV MUSS, there is no fault from the BESCOM side and details will be submitted ..   AEE kolar urban sub division BESCOm</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
@@ -736,7 +821,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform that an electrical,  departmental, Fatal accident has been occurred to Sri Manoj. P   S/o…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, It is regretted to inform that an electrical,  departmental, Fatal accident has been occurred to Sri Manoj. P   S/o  Parmeshwarappa  ALM  Savalanga section , Nyamathi sub division on 28.04.2026 at around 9:25PM The details are as follows  1. Name: Sri Manoj. P S/o Parmeshwarappa 2.Age: 28 year 3.Residence: Kitdahalli Village, Shikaripura Taluk 4.Date of accident: 28.04.2026 5.Time: Around 9:25 PM 6.Location: Ganjenahalli Village limits. Savalanga section, Nyamathi Subdivision 7.Voltage: 11KV, due to the electric shock 8.DTC: 25 KVA  Near School work DTC 9.Feeder: F1 Savalanga NJY 10.MUSS: 66/11KV Savalanga MUSS 11.Reason: while attedning the NJY 25KVA DTC trouble accidentally touched 11kv line accident occurred  and died while taking him to the hospital. The detailed report will be submitted early. Regards             AEE, Nyamathi</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">28/04/26</td>
@@ -744,7 +831,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform that an electrical, non departmental, Fatal accident has been occurred to Sri Ibrahim  kh…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, It is regretted to inform that an electrical, non departmental, Fatal accident has been occurred to Sri Ibrahim  khalil ulla S/o Najir Sab at Turchagatta village limits, avaragere section, RSD sub division on 28.04.2026 at around 11.00 AM The details are as follows  1. Name: Sri Ibrahim  khalil ulla S/o Najir Sab 2.Age: 50 3.Residence: TurchagattaVillage, Davanagere Taluk 4.Date of accident: 28.04.2026 5.Time: Around 11:00  AM 6.Location: Turchagatta Village limits (RR number TGL49988) avaragere section, RSD 7.Voltage: 230V, due to the electric shock while connecting male &amp; female switches to start single hp motor 8.DTC: 25 KVA  karibasappa work shop DTC 9.Feeder: F5 Belavanuru 10.MUSS:220/66/11KV SRS davanagere MUSS 11.Reason: as per priliminary report of section officer avaragere, accident occurred in  victim&#x27;s , resident of Turchagatta village bearing RR number TGL49988 of his service station (vehicle water wash shop) He was trying to connect the male &amp; female switches to start the 01 hp single phase motor to fill water tank got electrocuted accidentally and died while taking him to the hospital. In this case there is no fault from Bescom end. The detailed report will be submitted early. Regards EE, Bescom, DVG ‎[28/04/26, 4:59:24 PM] GM M&amp;C: ‎image omitted ‎[28/04/26, 4:59:25 PM] GM M&amp;C: Cys-87-17.3.26 meeting proceedings.pdf • ‎4 pages ‎document omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">27/04/26</td>
@@ -752,7 +841,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regretted to report that non fatal non departmental electrical accident occured to  Sri Megharaja B. N S/O Na…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected Sir, It is regretted to report that non fatal non departmental electrical accident occured to  Sri Megharaja B. N S/O Nagarajappa Age: 26 years on 27/04/26 at around 10:00 AM   in U. Kallahalli village, O &amp; M Section Ucchangidurga  of Telagi Sub-division.                                                                                                                                                                      1)	Name of the section: 	Ucchangidurga 2)	Name of the sub div: 	Telagi 3)	Date &amp; Time occurrance: 27/04/26 around 10:00 AM 4)	 Volage class:  11 KV                          5) Fatal/Non Fatal : Non Fatal.                    6) Departmental/ Non Departmental: Non Departmental.                                                             7) Electrical/Mechanical : Electrical. 9)	Name of Feeder:  F1-Karadidurga IP 10)	Name of Station: 66/11kV Ucchangidurga MUSS 11) Place of Occurance:  U. Kallahahalli village. BRIEF SUMMARY: - As per the preliminary information reported by section officer Uchangidurga, the victim unauthorisedly attempted to open 11 KV  DOLO of Katti Gangamma land 25kVA DTC( TIMS code: 61009 ) accidentally came in contact with live 11kV F1 Karadidurga IP feeder and got electricuted. The victim was shifted to Hospital for further treatment. The detailed report will be submitted at the earliest.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">23/04/26</td>
@@ -760,7 +851,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is deeply regretted to inform that, a non-departmental, non-fatal accident has occurred in SG Palya O&amp;M jurisdiction, S16 …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir, It is deeply regretted to inform that, a non-departmental, non-fatal accident has occurred in SG Palya O&amp;M jurisdiction, S16 S/D, on 23/04/2026 around 15:18hrs at New Gurappanapalya,6th cross, behind Munnavar Maszid. The details are as follows. 1.MUSS: 66/11 KV Audugodi  Substation 2.Line details: Audugodi to Jayadeva 66 kV line 3.Voltage Class: 66 kV 4.Victim: 01 person, Sri. Arbaaz , aged around 27 years, Gurappanapalya , SG palya.O&amp;M unit area Cause of Accident: As reported by AE, SG Palya, while the victim was decorating serial set lights for building on the 2nd floor, he accidentally came in contact with 66 kV Audugodi to Jayadeva line arcing zone and and got electrocuted. And he was shifted immediately to nearby hospital, for further treatment.  The detailed report will be submitted.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">19/04/26</td>
@@ -768,7 +861,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It&#x27;s regret to inform that Non Departmental Non fatal accident occurred to Sri Abhi S/o Nagaraj Vaderahalli Village…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, It&#x27;s regret to inform that Non Departmental Non fatal accident occurred to Sri Abhi S/o Nagaraj Vaderahalli Village , Sandooru Taluk  on 18.04.2026 @6:15pm at Dodderi  Village limits. O&amp;M-2 section of Challakere Sub division.  The details are as follows. 1) Name of the section :  O&amp;M-2 2) Name of the sub div : Challakere 3) Name &amp; Address : Sri Abhi S/o Nagaraj Vaderahalli Village , Sandooru Taluk 4) Father Name: Nagaraj 5) Age: 18 years  approximate. 6) Departmental/ Non Deportmental: Non Deportmental  Non fatal 7) Date &amp; Time occurrence : 18.04.2026 , around 06:15 PM 8) Voltage class : 11 KV 9) Name of Feeder: F13-Nagaramgere Agri Feeder 10) Name of Station: 66/11 KV Challakere MUSS 11)	Place of Occurrence: Near Jayaram S/o Kenchanna Agricultural land, Dodderi Village. BRIEF SUMMARY:-  As per the spot inspection of Section officer a Non departmental Non fatal electrical accident occured to the labour of M/s ambrutheshwara Electricals at Dodderi village limits. The victim while on connecting 11KV jump on single pole cut point at the time accidentally got electric shock and fall down from the pole. Detailed report will be followed.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">17/04/26</td>
@@ -776,7 +871,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform you that a *Non-Departmental non-fatal electrical accident* has occured in O&amp;M-2 Section …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir, It is regretted to inform you that a *Non-Departmental non-fatal electrical accident* has occured in O&amp;M-2 Section of Magadi Sub division, Magadi division around 02:30 pm on 17/04/2026 in Gejjagaraguppe Village.  The details are as follows-  1. Name of the Victim : Yet to be confirmed  2. Sex and Age: Male, around 8-9 yrs  3. Date of accident: 17/04/2026  4. Time: around 14:30 Hrs  5. Location : near Gejjagaraguppe village limits  6. Station/Feeder/Voltage class : 66/11KV Mattikere MUSS/ Feeder No F3 Gejjagaraguppe NJY  feeder/11KV  7. Reason for the accident :  As per the message from JE O&amp;M-2 Magadi sub division stated that, while trying to catch a pigeon/bird with the help of an iron rod, the victim has come in contact with the 11KV line of F3 Gejjagaraguppe NJY feeder at around 14:30 Hrs on 17/04/2026 in Gejjagaraguppe Village. Hence, an electrical accident has occurred and the victim has been shifted to Magadi Govt Hospital for preliminary treatment.  There is no fault from BESCOM side  The detailed report will be submitted sir. ‎[17/04/26, 6:30:49 PM] EE(O) Ramanagara Circle: ‎image omitted ‎[17/04/26, 7:42:40 PM] Kumar Naik  EE Personel: ‎image omitted ‎[17/04/26, 7:42:41 PM] Kumar Naik  EE Personel: ‎image omitted ‎[17/04/26, 7:42:41 PM] Kumar Naik  EE Personel: ‎image omitted ‎[17/04/26, 7:42:47 PM] Kumar Naik  EE Personel: ‎image omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">17/04/26</td>
@@ -784,7 +881,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">*Respected Sir/Madam,*  *It is Regretted to Inform that a Non Departmental Fatal  Electrical Accident occurred to Sri  Gopal, Resi…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">*Respected Sir/Madam,*  *It is Regretted to Inform that a Non Departmental Fatal  Electrical Accident occurred to Sri  Gopal, Resident of Davanagere  and Native of Bhopal, he was working as labourer of  sri  K. P Malleshchari at Maradi village  in Santhebennur  O&amp;M Section,  Santhebennur  Sub Division, Davanagere Division.* *The details are as follows:* *1.Name of the Victim:-Gopal                                                                                                                                                                               2.Age of Victim:-* About 45 Years. *3.Sex:-* Male. *4.Department /Non-department &amp; Fatal/Non fatal :-* Non-department &amp; fatal *5.Electrical /Non electrical :-*  Electrical *6.Date &amp; Time of accident :-* 16-4-2026, around 3.10PM *7.Place of accident : Maradi Village R.Sy.No-82/2 *8. Voltage Class :  11000volts *9. Feeder :*  F08 Tanigere IP  feeder Feeding from  66/11 kV MUSS Santhebennur. *10. Environmental condition:* Normal condition.  *Report:-*  As  per the Preliminary Report of Assistant Engineer(El), O&amp;M  Section Santhebennur, Santhebennur Sub Division reported that  During  Spot Inspection it is found that  this Electrical accident occurred around 03:10 pm to 03:30 pm on 16/4/2026 when the person named Gopal , without giving any information to area Line Man/ BESCOM staff. He himself Unauthorizedly Climbed the 25 KVA DTC structure with the help of bamboo ladder , At that time he got  electrucuted and immediately fell down to ground about 3 mtrs  height and  he was dead.  *The Detailed report will be submitted later.*  Regards.. Executive Engineer (Ele) C, O&amp;M  Division, Davanagere. ‎[17/04/26, 3:17:30 PM] TA To MD: hon&#x27;ble judges arriving on 17.4.26.pdf • ‎12 pages ‎document omitted</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">17/04/26</td>
@@ -792,7 +891,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#f4f4f4;color:#666;border:1px solid #ddd">Unknown</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fire/Explosion</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir/Madam,  Sub: Fire accident in Nilgiri plantation due to unauthorized electrical connection in Sy. Nos. 22/3, 22/4, 22/5, 22/9,…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir/Madam,  Sub: Fire accident in Nilgiri plantation due to unauthorized electrical connection in Sy. Nos. 22/3, 22/4, 22/5, 22/9, 22/12 &amp; 22/15 of Minasandra Village – Reg.  With reference to the above subject, as per Aee Malur subdvn it is to inform that Shri Basavaraju S/o Venkataswamy, resident of Minasandra Village, Lakkur (H), Malur (T), has submitted a petition stating that Nilgiri (Eucalyptus) trees grown in about 2 acres of land in the above survey numbers have been completely burnt and reduced to ashes.  As per his complaint, it is reported that Shri Ramesh @ Sikallu Abbayyappa and Shri Munikrishna have unauthorizedly drawn electrical wires to a newly drilled borewell (unauthorized IP set) passing through the middle of the said land. It is further stated that due to multiple joints in the illegal wiring, a short circuit occurred, which led to the outbreak of fire and resulted in burning of the entire Nilgiri plantation.  The details are as follows:  • Feeder: F7 – Kodihalli Agricultural Feeder • MUSS: 66/11 kV Lakkur MUSS • Voltage: 430 V • DTC Capacity: 25 kVA • Nature: Unauthorized IP Set Connection  Consumer Details: Name: Ramesh @ Sikallu Abbayyappa &amp; Krishnappa Address: Minasandra Village, Lakkur (H), Malur (T)  In this regard, the Section Officer has conducted a spot inspection and submitted the report confirming the above facts. The same is herewith forwarded for your kind information and for initiating necessary action against the unauthorized usage.  Regards, EE KGF DIVISION</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">11/04/26</td>
@@ -800,7 +901,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir,*  It is regretted to inform you that a  Non departmental non-fatal accident  occurred to &quot;Sri. GUDDAPPA S/O MALLEP…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">*Respected sir,*  It is regretted to inform you that a  Non departmental non-fatal accident  occurred to &quot;Sri. GUDDAPPA S/O MALLEPPA BHARAMAJJAR&quot;, on the top of the costructing house of the owner &#x27;Sri. H. Chandrappa s/o Hanumanthappa&#x27; near Thavaragundi plot, at Haluvagalu village in HALUVAGALU O&amp; M  section of TELAGI subdivision. Harihara   division.  *Details are as fallows-*  1) Section: O&amp;M- Haluvagalu,     Telagi Subdivision  2) Date &amp; time of occurrence:  11/04/2026 at around 12:25 pm.  3) Victim: Guddappa  s/o Malleppa Bharamajjar.  4) Fatal/ non fatal: Non fatal accident  5) Electrical/mechanical: Electrical  6) Dept/Non dept: Non-dept  7) Feeder : 11kV F6 Haluvagalu NJY  8) Muss:66/11kv Haluvagalu MUSS  9)  Voltage 11kv/ 400volts: 11KV.  10) Place of incidence: On the top of the constructing house, belongs to &quot;Chandrappa s/o Hanumanthappa&quot;, near Thavaragundi plot Haluvagalu village.  11) Brief report: As per the report of Section officer Haluvagalu , on 11.04.2026 at about 12:25PM, While doing RCC sajja work on the top of the Ground floor of &#x27;Chandrappa s/o Hanumanthappa&#x27;s on going constructing  house, &quot; sri.Guddappa s/o Malleppa Bharamajjar&quot;, accidentally came in contact with the 11kv line, (HT/LT line) and got electrocuted.  And immediately sent him to Davanagere for treatment. Detailed report will be submitted at the earliest.  Regards AEE/Telagi</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">07/04/26</td>
@@ -808,7 +911,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  It is regretted to report that  departmental, Non-Fatal Mechanical accident has occurred near 15 th cross road of …</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Respected sir,  It is regretted to report that  departmental, Non-Fatal Mechanical accident has occurred near 15 th cross road of AECS Layout A block , Singasandra unit  on 07-04-2026 at around 3:50 am  The details are as follows: 1. Name : Sri. Gurumurthy LM aged about 31years 2. HUMAN: Human 2. Age: 31Years 3. Sex: male 4. Date of accident: 07.04.2026 5. Time: around 3:50 AM 6. Location:15 th cross road  AECS Layout A Block singasandra 7. Voltage: 430v 8. Feeder: F05 9. MUSS: 220/66/11kV Naganathapura MUSS  *Brief Description* It is Regretted to inform that, Departmental, Non-fatal, Mechanical accident has occurred on 07-04-2026 at about 3:50am near 15th cross  road AECS Layout A Block singasandra.  Lorry bearing  Registration Number KA-01-AR-0890 around 3:50am on 07.04.2026 hit the 2 number of LT pole at 15th cross road AECS Layout A Block singasandra unit, while cutting the damaged pole LT over head conductor for restoring the power supply sri Gurumurthy LM aged 31 years old felldown due to breakage of good RCC Pole along with ladder.  The Victim is admitted to Raksha Hospital kudlu for medical supervision.  It was inspected and found that, due to lorry hit the 2number of LT Pole at 15th cross road AECS Layout A Block singasandra while restoring the power supply the Gurumurthy LM aged about 31 years climbed the LT Pole with the ladder while disconnecting the LT over Head line accidentally the good LT RCC pole broken and fell down, immediately the victim is shifted to Raksha Hospital kudlu for medical treatment. Also police complaint lodged against the vehicle registration Number KA-01-AR-0890.  Hence the abovesaid incident  comes to BESCOM purview.  The detailed report will be followed.</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">30/03/26</td>
@@ -816,7 +921,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is regretted to inform you that a non departmental non fatal electrical accident occurred to Contractor labour of M/S Prem…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">Sir, It is regretted to inform you that a non departmental non fatal electrical accident occurred to Contractor labour of M/S Prema Electricals Nelamangala in the O&amp;M-2 section of Nelamangala Sub division at 3:36PM on 30.3.2026  The details are as follows:  1.	Name of the victim - Sri.Srinivas s/o Byllappa,Kulipura Village 2.	Age-Around 45Years 3.	Sex- Male 4.	Date of accident-30.3.2026 5.	Time-3:36PM 6.	Location:Geddalahalli road,Tonachinaguppe 7. Station Name: 66/11 kV Begur 8. Feeder Name :BF11 Kemwell 9. Voltage Class: 11kV 10.DTC :DHTP109 Parswanath Fillament  Reason:As per preliminary information from the section officer, the victim is Contractor labour of M/S Prema Electricals Nelamangala while carrying out the Line heightening work of BF8 Filament feeder at geddalahalli road,Tonachinaguppe village unknowingly he has climbed the HT RNHT109 insatallation DP which is fed from BF11 Kemwell feeder got electrocuted.  He was immediately taken to VP Magnus Hospital,Nelamangala .Upon examination by the doctor, it was informed that minor injuries at Right hand and burnings at right and left leg and he is out of danger.  The detailed report will be submitted shortly.   Executive Engineer (Ele) Nelamangala DIVISION</div>
+          </td>
         </tr>
         <tr>
           <td style="white-space:nowrap;color:#555;font-size:12px">28/03/26</td>
@@ -824,7 +931,9 @@ tr:hover td{background:#fafbfc}
           <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
           <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
           <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
-          <td style="font-size:12px;color:#444;max-width:300px">*Respected Sir/Madam,*  *It is Regretted to Inform that a  Non-Departmental Non  Fatal  Mechanical Accident occurred to Sri Duruge…</td>
+          <td style="font-size:12px;color:#444;min-width:320px;max-width:480px">
+            <div style="max-height:120px;overflow-y:auto;white-space:normal;word-break:break-word;padding-right:4px">*Respected Sir/Madam,*  *It is Regretted to Inform that a  Non-Departmental Non  Fatal  Mechanical Accident occurred to Sri Durugesh S/o Poojar Gadibommappa, Labour Worker of electrical Contractor in C,O&amp;M Unit-2 Section, Davangere City Sub Division-1, Davanagere Division.* *The details are as follows:* *1.Name of the Victim:-*  Sri Durugesh S/o Poojar Gadibommappa. *2.Age of Victim About 32 Years.* *3.Sex:-* Male. *4.Department /Non-department :-* Non-Departmental *5.Electrical /Non electrical :-* NoN Electrical &amp; Mechanical *6.Date &amp; Time of accident :-* 28-03-2026, around 10:50 -11:00 AM *7.Place of accident : Near Fire engine office 250 KVA DTC,PB Road, Davangere city* *8. Voltage Class : Idle 11 kV line* *9. Feeder :* F07-G&amp;S feeder Feeding from  66/11 kV substation Davangere. *10. Environmental condition:* Normal condition.  *Report:-*  As  per the Preliminary Report of Section Officer, O&amp;M unit-2 Section, reported that 4 Nos of labour workers were working on 4 Nos of idle 11 kV poles of F07-G&amp;S feeder to remove the idle 11 kV line near Fire Engine Office, PB Road, Davanagere. 3 Nos of labour workers got off the poles, the one victim has suddenly fallen  to the ground from the pole due to imbalance. As the victim fell to the ground, he got injured. This incident occurred at around 10:50 AM-11:00 AM on 28/03/2026.  Immediately the victim was admitted to City Central hospital Davangere for preliminary treatment.  *The Detailed report will be submitted after enquiry.*  Regards.. Executive Engineer (Ele) C, O&amp;M  Division, BESCOM, Davangere ‎[28/03/26, 8:06:59 PM] EE Hosakote: ‎image omitted</div>
+          </td>
         </tr></tbody>
       </table>
     </div>
