@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accident Incident Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f6f8;color:#1a1a1a;font-family:'Segoe UI',Arial,sans-serif;font-size:14px;line-height:1.5}
+.topbar{background:#fff;border-bottom:1px solid #dde1e7;padding:14px 28px;display:flex;align-items:center;gap:12px}
+.topbar-icon{width:36px;height:36px;background:#2471a3;color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.topbar-title{font-size:16px;font-weight:700;color:#111}
+.topbar-sub{font-size:12px;color:#999;margin-top:2px}
+.wrap{padding:20px 24px;max-width:1280px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:20px}
+.card{background:#fff;border:1px solid #dde1e7;border-radius:10px;padding:14px 16px}
+.card-num{font-size:30px;font-weight:700;line-height:1;color:#111}
+.card-num.red{color:#c0392b}
+.card-num.blue{color:#2471a3}
+.card-num.orange{color:#d35400}
+.card-num.purple{color:#6c3483}
+.card-lbl{font-size:12px;color:#777;margin-top:5px}
+.card-sub{font-size:11px;color:#aaa;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #dde1e7;border-radius:10px;padding:16px 18px}
+.panel-title{font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #f0f0f0}
+.chart-wrap{height:210px;position:relative}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:#f7f8fa;color:#666;padding:9px 11px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.6px;border-bottom:2px solid #e4e8ed;white-space:nowrap}
+td{padding:8px 11px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafbfc}
+.note{font-size:11px;color:#bbb;margin-top:10px;font-style:italic;padding-top:8px;border-top:1px solid #f0f0f0}
+.divider{height:1px;background:#f0f0f0;margin:16px 0}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-icon">⚡</div>
+  <div>
+    <div class="topbar-title">Accident Incident Dashboard</div>
+    <div class="topbar-sub">
+      BESCOM WhatsApp group &nbsp;·&nbsp;
+      Electrical &amp; Mechanical accidents only &nbsp;·&nbsp;
+      Equipment faults / network outages excluded
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- KPI CARDS -->
+  <div class="cards" style="margin-top:6px">
+    <div class="card">
+      <div class="card-num">614</div>
+      <div class="card-lbl">Total incidents</div>
+    </div>
+    <div class="card">
+      <div class="card-num red">245</div>
+      <div class="card-lbl">Fatal</div>
+      <div class="card-sub">39.9% of total</div>
+    </div>
+    <div class="card">
+      <div class="card-num blue">343</div>
+      <div class="card-lbl">Non-fatal</div>
+      <div class="card-sub">55.9% of total</div>
+    </div>
+    <div class="card">
+      <div class="card-num">516</div>
+      <div class="card-lbl">Human victims</div>
+    </div>
+    <div class="card">
+      <div class="card-num orange">98</div>
+      <div class="card-lbl">Animal casualties</div>
+    </div>
+    <div class="card">
+      <div class="card-num purple">44</div>
+      <div class="card-lbl">Divisions reported</div>
+    </div>
+  </div>
+
+  <!-- ROW 1: Severity | Type | Victim -->
+  <div class="grid3">
+    <div class="panel">
+      <div class="panel-title">By severity</div>
+      
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Fatal">Fatal</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:71.4%;background:#c0392b;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#c0392b">245</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Non-Fatal">Non-Fatal</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:100.0%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">343</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Unknown">Unknown</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:7.6%;background:#b0b8c1;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#7f8c8d">26</div>
+        </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">By accident type</div>
+      
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Electrical">Electrical</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:100.0%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">371</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Mechanical">Mechanical</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:46.1%;background:#1a5276;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#1a5276">171</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Fall/Physical">Fall/Physical</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:12.7%;background:#a04000;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#a04000">47</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Fire/Explosion">Fire/Explosion</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:6.7%;background:#c0392b;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#c0392b">25</div>
+        </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Victim category</div>
+      
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Human (Non-Dept)">Human (Non-Dept)</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:100.0%;background:#1a5276;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#1a5276">380</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Human">Human</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:18.4%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">70</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Human (Dept)">Human (Dept)</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:17.4%;background:#5dade2;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#1a6fa0">66</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Human + Animal">Human + Animal</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:15.0%;background:#884ea0;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#884ea0">57</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Animal">Animal</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:10.8%;background:#c0392b;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#c0392b">41</div>
+        </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Monthly trend | Top divisions -->
+  <div class="grid2">
+    <div class="panel">
+      <div class="panel-title">Monthly trend</div>
+      <div class="chart-wrap"><canvas id="monthChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Top 12 divisions by incidents</div>
+      
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Davanagere">Davanagere</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:100.0%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">66</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Madhugiri">Madhugiri</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:95.5%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">63</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Hiryuru">Hiryuru</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:75.8%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">50</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Tumkur">Tumkur</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:69.7%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">46</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Harihara">Harihara</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:59.1%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">39</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Kgf">Kgf</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:45.5%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">30</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Kunigal">Kunigal</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:33.3%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">22</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Nelamanagala">Nelamanagala</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:33.3%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">22</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Chandapur">Chandapur</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:31.8%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">21</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Hosakote">Hosakote</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:28.8%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">19</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Hsr">Hsr</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:28.8%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">19</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Magadi">Magadi</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:27.3%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">18</div>
+        </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Dept breakdown + Summary | Severity donut -->
+  <div class="grid2">
+    <div class="panel">
+      <div class="panel-title">Departmental vs non-departmental</div>
+      
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Non-Departmental">Non-Departmental</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:100.0%;background:#2471a3;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#2471a3">433</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Unknown">Unknown</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:25.6%;background:#b0b8c1;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#7f8c8d">111</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+          <div style="width:130px;font-size:13px;color:#444;text-align:right;flex-shrink:0;
+                      overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+               title="Departmental">Departmental</div>
+          <div style="flex:1;height:20px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:16.2%;background:#1a5276;
+                        border-radius:4px;min-width:4px"></div>
+          </div>
+          <div style="width:36px;font-size:13px;font-weight:600;color:#1a5276">70</div>
+        </div>
+      <div class="divider"></div>
+      <div class="panel-title">Quick summary</div>
+      <table style="font-size:13px;width:100%">
+        <tr><td style="color:#777;padding:4px 0">Most reported division</td>
+            <td style="font-weight:600;text-align:right">Davanagere</td></tr>
+        <tr><td style="color:#777;padding:4px 0">Electrical accidents</td>
+            <td style="font-weight:600;text-align:right">371</td></tr>
+        <tr><td style="color:#777;padding:4px 0">Mechanical accidents</td>
+            <td style="font-weight:600;text-align:right">171</td></tr>
+        <tr><td style="color:#777;padding:4px 0">Fire / explosion</td>
+            <td style="font-weight:600;text-align:right">25</td></tr>
+        <tr><td style="color:#777;padding:4px 0">Fall / physical</td>
+            <td style="font-weight:600;text-align:right">47</td></tr>
+        <tr><td style="color:#777;padding:4px 0">Fatal rate (known severity)</td>
+            <td style="font-weight:600;color:#c0392b;text-align:right">41.7%</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Severity split</div>
+      <div class="chart-wrap"><canvas id="donutChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- INCIDENT TABLE -->
+  <div class="panel">
+    <div class="panel-title">Recent incident messages — latest 50</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Division</th>
+            <th>Severity</th>
+            <th>Type</th>
+            <th>Victim</th>
+            <th>Message snippet</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">15/06/26</td>
+          <td style="color:#333;font-size:12px">Shivajinagar</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fire/Explosion</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  It is regretted to inform that, A Non-Electrical- Departmental -Non-fatal accident occurred around 2:15 PM on 15/0…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">15/06/26</td>
+          <td style="color:#333;font-size:12px">Kgf</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir,It is regretted to inform that an Animal fatal accident has occured to cow. In Bethamangal section, Bethamangal subdivision Ow…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">12/06/26</td>
+          <td style="color:#333;font-size:12px">Kgf</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir ,it is regretted to inform that a non departmental fatal accident has occurred to 50 Years old man in KGF Sub division Victim …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">11/06/26</td>
+          <td style="color:#333;font-size:12px">Hiryuru</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected, Sir/Madam...  I regret to inform you that a fatal non- departmental  electrical accident occurred to consumer on 11-06-…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">11/06/26</td>
+          <td style="color:#333;font-size:12px">Harihara</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regretted to report that fatal non departmental electrical accident occured to  Sri Ajaya. S/O Lagumappa Age:…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">10/06/26</td>
+          <td style="color:#333;font-size:12px">Tumkur</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regretted to inform that Non Departmental, Non-fatal Electrical Accident Occurred on 10.06.2026 around 08:45A…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">09/06/26</td>
+          <td style="color:#333;font-size:12px">Hiryuru</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  I regret to inform that Non Departmental  fatal accident occurred to Sri.S Naveen kumar s/o Late.Srinivas reddy on…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">08/06/26</td>
+          <td style="color:#333;font-size:12px">Davanagere</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir, It is regretted to inform that an Non-fatal electrical accident has occurred to a Sri Mohankumar. N ,Powerman at S…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">06/06/26</td>
+          <td style="color:#333;font-size:12px">Davanagere</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir, It is regretted to inform that an Non-fatal electrical accident has occurred to a Sri Avinash reddy, Mech-2 at nea…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">06/06/26</td>
+          <td style="color:#333;font-size:12px">Hsr</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  It is regretted to report that a non-departmental, Fatal Electrical accident has occurred near SBI Junction Electr…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">06/06/26</td>
+          <td style="color:#333;font-size:12px">Tumkur</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, We regret to inform you that Electrical  accident Non Departmental/  non fatal) 4 Nos. occurred  @ 10:32 Am on  Dat…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">03/06/26</td>
+          <td style="color:#333;font-size:12px">Kunigal</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir It is regretted to inform that fatal ,non human electrical accident occurred to two Cows (animal)in Yadiyur Section Yadiyur s/…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">29/05/26</td>
+          <td style="color:#333;font-size:12px">Ramanagar</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir It is regretted to inform you that a Departmental non fatal electrical/mechanical accident occurred at LT line of  F…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">25/05/26</td>
+          <td style="color:#333;font-size:12px">Hosakote</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">I regret to inform that a departmental electrical non-fatal accident has occurred to Sri Ramesh M.K., Mech Grade-II, working under…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">25/05/26</td>
+          <td style="color:#333;font-size:12px">Tiptur</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform that an Non fatal, departmental,  Mechanical accident occurred junior power man of Mayasa…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">24/05/26</td>
+          <td style="color:#333;font-size:12px">Harihara</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
+          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir,*  It is regretted to inform you that a  mechanical accident occurred to &quot; Bhumika D/O Santhosh Arasikere (aged 11 …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">24/05/26</td>
+          <td style="color:#333;font-size:12px">Davanagere</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir, It is regretted to inform that an fatal electrical accident has occurred to a COW at Bethuru village IP limits, in…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">23/05/26</td>
+          <td style="color:#333;font-size:12px">Kunigal</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is  regretted to inform that a non-fatal non-departmental electrical accident occurred in Amrutur section Yadiyur S/D Kuni…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">23/05/26</td>
+          <td style="color:#333;font-size:12px">Chitradurga</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regretted to inform you that a Non Departmental Fatal  Electrical accident occurred on 23-05-2026 at Kasappan…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">22/05/26</td>
+          <td style="color:#333;font-size:12px">Hebbal</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform that Non departmental  fatal accident  to Subhash  ( contract labour) has been occurred a…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">19/05/26</td>
+          <td style="color:#333;font-size:12px">Nelamanagala</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is regretted to inform that a Mechanical Non-Departmental Fatal and Non-Fatal accident occurred in the O&amp;M-2 Section of Ne…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">19/05/26</td>
+          <td style="color:#333;font-size:12px">Bmaz South</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
+          <td style="font-size:12px;color:#444;max-width:300px">It’s going towards LT AB cable, how did it has electrocuted? Whether it has returned back towards DTC structure and got electrocut…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">19/05/26</td>
+          <td style="color:#333;font-size:12px">Chinthamani</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is regretted to inform that a One HF Cow Died due to Electricution in Melur O&amp;M Section  in Shidlaghatta Rural Sub Divisio…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">19/05/26</td>
+          <td style="color:#333;font-size:12px">Kolar Division</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir/Madam, With reference to the above subject, it is submitted that a fatal electrical accident occurred on 18-05-2026 at about 1…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">18/05/26</td>
+          <td style="color:#333;font-size:12px">Rajajajinagar</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir/Madam, It is deeply regretted to inform you that, today at around 6PM.A Animal fatal Electrical Accident has occurre…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">18/05/26</td>
+          <td style="color:#333;font-size:12px">Davanagere</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regret to inform that a Non Departmental Non Fatal  Electrical accident occurred on *17-05-2026* at Yaragunta…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">17/05/26</td>
+          <td style="color:#333;font-size:12px">Hosakote</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is regretted to inform you that, a non departmental non fatal electrical accident was occurred  in the Bagaluru O&amp;M unit o…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">16/05/26</td>
+          <td style="color:#333;font-size:12px">Chinthamani</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir,  It is regretted to inform that a  Departmental   NON Fatal mechanical Accident has occurred in hithlahalli Village…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">13/05/26</td>
+          <td style="color:#333;font-size:12px">Hiryuru</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  I regret to inform that Non Deportmental  fatal accident occurred to Smt Rathnamma w/o Shivanna on 12-05-2026 at  …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">12/05/26</td>
+          <td style="color:#333;font-size:12px">Harihara</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir,*  It is regretted to inform you that a  Electrical accident has occurred to a  Buffalo ( owner : Sri. DODDAMANI RA…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">12/05/26</td>
+          <td style="color:#333;font-size:12px">Davanagere</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regret to inform that a Non Departmental Fatal  Electrical accident occurred on *12-05-20256* at Devarahalli …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">10/05/26</td>
+          <td style="color:#333;font-size:12px">Madhugiri</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir  It is regretted to inform that a non-departmental, fatal, electrical accident occurred to Sri Katanayaka S/o Late E…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">06/05/26</td>
+          <td style="color:#333;font-size:12px">Hsr</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform  that an. departmental, suspected mechanical fatal accident occured to, Sri Appa saheb Gh…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">03/05/26</td>
+          <td style="color:#333;font-size:12px">Madhugiri</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, I regret to inform that a non-departmental, non-fatal electrical accident occurred to Sri Thippanna, S/o Eranna, on…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
+          <td style="color:#333;font-size:12px">Bmaz South</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#f4f4f4;color:#666;border:1px solid #ddd">Unknown</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir, Informed to aee s9 and aee s5 to visit the location to find out the details. Now I am at vega city mall accident place along …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
+          <td style="color:#333;font-size:12px">Shivashankar N</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
+          <td style="font-size:12px;color:#444;max-width:300px">There is a tv news saying that a muslim boy aged 17yrs dead in yarabnagar due to electric shock and the body is in Bowring hospita…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
+          <td style="color:#333;font-size:12px">Hiryuru</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">I regret to report that   Non Departmental fatal electrical accident to 1no of Goat  owned by the Sri. T Suresh s/o H Thippeswami …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
+          <td style="color:#333;font-size:12px">Kolar Division</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir/Madam, As per the preliminary report from local people at kodikannur village Prabhu s/o Rangappa aged around 52 has been drunk…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">29/04/26</td>
+          <td style="color:#333;font-size:12px">Harihara</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform that an electrical,  departmental, Fatal accident has been occurred to Sri Manoj. P   S/o…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">28/04/26</td>
+          <td style="color:#333;font-size:12px">Davanagere</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform that an electrical, non departmental, Fatal accident has been occurred to Sri Ibrahim  kh…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">27/04/26</td>
+          <td style="color:#333;font-size:12px">Harihara</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected Sir, It is regretted to report that non fatal non departmental electrical accident occured to  Sri Megharaja B. N S/O Na…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">23/04/26</td>
+          <td style="color:#333;font-size:12px">Kormangala</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is deeply regretted to inform that, a non-departmental, non-fatal accident has occurred in SG Palya O&amp;M jurisdiction, S16 …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">19/04/26</td>
+          <td style="color:#333;font-size:12px">Hiryuru</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It&#x27;s regret to inform that Non Departmental Non fatal accident occurred to Sri Abhi S/o Nagaraj Vaderahalli Village…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">17/04/26</td>
+          <td style="color:#333;font-size:12px">Magadi</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human + Animal</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir, It is regretted to inform you that a *Non-Departmental non-fatal electrical accident* has occured in O&amp;M-2 Section …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">17/04/26</td>
+          <td style="color:#333;font-size:12px">Davanagere</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fef9e7;color:#7d4800;border:1px solid #f9e79f">Fall/Physical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">*Respected Sir/Madam,*  *It is Regretted to Inform that a Non Departmental Fatal  Electrical Accident occurred to Sri  Gopal, Resi…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">17/04/26</td>
+          <td style="color:#333;font-size:12px">Kgf</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#f4f4f4;color:#666;border:1px solid #ddd">Unknown</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fire/Explosion</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir/Madam,  Sub: Fire accident in Nilgiri plantation due to unauthorized electrical connection in Sy. Nos. 22/3, 22/4, 22/5, 22/9,…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">11/04/26</td>
+          <td style="color:#333;font-size:12px">Harihara</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">*Respected sir,*  It is regretted to inform you that a  Non departmental non-fatal accident  occurred to &quot;Sri. GUDDAPPA S/O MALLEP…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">07/04/26</td>
+          <td style="color:#333;font-size:12px">Hsr</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Respected sir,  It is regretted to report that  departmental, Non-Fatal Mechanical accident has occurred near 15 th cross road of …</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">30/03/26</td>
+          <td style="color:#333;font-size:12px">Nelamanagala</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Non-Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Electrical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">Sir, It is regretted to inform you that a non departmental non fatal electrical accident occurred to Contractor labour of M/S Prem…</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;color:#555;font-size:12px">28/03/26</td>
+          <td style="color:#333;font-size:12px">Davanagere</td>
+          <td><span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1">Fatal</span></td>
+          <td><span style="font-size:11px;padding:2px 9px;border-radius:10px;white-space:nowrap;background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1">Mechanical</span></td>
+          <td style="font-size:12px;color:#555;white-space:nowrap">Human (Non-Dept)</td>
+          <td style="font-size:12px;color:#444;max-width:300px">*Respected Sir/Madam,*  *It is Regretted to Inform that a  Non-Departmental Non  Fatal  Mechanical Accident occurred to Sri Duruge…</td>
+        </tr></tbody>
+      </table>
+    </div>
+    <p class="note">
+      Auto-classified by keyword matching &nbsp;·&nbsp;
+      Equipment faults, flashovers and network outages excluded &nbsp;·&nbsp;
+      Manual review recommended for edge cases
+    </p>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+(function() {
+  const fontColor = '#666';
+  const gridColor = '#eee';
+  Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
+  Chart.defaults.font.size   = 11;
+  const tooltipStyle = {
+    backgroundColor: '#fff',
+    titleColor: '#333',
+    bodyColor: '#555',
+    borderColor: '#ddd',
+    borderWidth: 1,
+  };
+
+  // Monthly bar chart
+  new Chart(document.getElementById('monthChart'), {
+    type: 'bar',
+    data: {
+      labels: ["Sep 2023", "Oct 2023", "Nov 2023", "Dec 2023", "Jan 2024", "Feb 2024", "Mar 2024", "Apr 2024", "May 2024", "Jun 2024", "Jul 2024", "Aug 2024", "Sep 2024", "Oct 2024", "Nov 2024", "Dec 2024", "Jan 2025", "Feb 2025", "Mar 2025", "Apr 2025", "May 2025", "Jun 2025", "Jul 2025", "Aug 2025", "Sep 2025", "Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026"],
+      datasets: [{
+        label: 'Incidents',
+        data: [24, 16, 15, 12, 8, 10, 21, 11, 29, 31, 27, 27, 21, 22, 21, 13, 12, 7, 17, 19, 39, 21, 22, 23, 12, 22, 12, 15, 15, 7, 15, 14, 22, 12],
+        backgroundColor: '#aed6f1',
+        borderColor: '#2471a3',
+        borderWidth: 1,
+        borderRadius: 3,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: tooltipStyle,
+      },
+      scales: {
+        x: {
+          ticks: { color: fontColor, font: { size: 10 }, maxRotation: 45, autoSkip: true, maxTicksLimit: 18 },
+          grid: { display: false },
+        },
+        y: {
+          ticks: { color: fontColor },
+          grid: { color: gridColor },
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+
+  // Severity donut
+  new Chart(document.getElementById('donutChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Fatal', 'Non-Fatal', 'Unknown'],
+      datasets: [{
+        data: [245, 343, 26],
+        backgroundColor: ['#e74c3c', '#2471a3', '#c8d0d8'],
+        borderColor: ['#fff', '#fff', '#fff'],
+        borderWidth: 3,
+        hoverOffset: 5,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: fontColor, padding: 16 },
+        },
+        tooltip: tooltipStyle,
+      },
+    },
+  });
+})();
+</script>
+</body>
+</html>
